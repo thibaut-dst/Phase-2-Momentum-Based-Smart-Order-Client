@@ -84,7 +84,20 @@ void handleClient(ClientInfo* client) {
             break;
         }
 
-        int receivedPriceId = atoi(buffer);
+        string orderMessage(buffer);
+        string action = "UNKNOWN";
+        int receivedPriceId = -1;
+        
+        // Parse BUY/SELL format: "BUY,105" or "SELL,105"
+        size_t commaPos = orderMessage.find(',');
+        if (commaPos != string::npos) {
+            action = orderMessage.substr(0, commaPos);
+            receivedPriceId = stoi(orderMessage.substr(commaPos + 1));
+        } else {
+            // Fallback for old format (just price ID)
+            receivedPriceId = atoi(buffer);
+        }
+
         steady_clock::time_point now = steady_clock::now();
 
         {
@@ -101,7 +114,7 @@ void handleClient(ClientInfo* client) {
 
             priceAlreadyHit.insert(receivedPriceId);
             auto latency = duration_cast<milliseconds>(now - priceTimestamps[receivedPriceId]).count();
-            cout << "🎯 " << client->name << " hit price ID " << receivedPriceId
+            cout << "🎯 " << client->name << " sent " << action << " for price ID " << receivedPriceId
                  << " after " << latency << " ms" << endl;
         }
     }
