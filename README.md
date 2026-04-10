@@ -69,14 +69,6 @@ Enter your client name: FastTrader
 
 See [strategy.md](strategy.md) for detailed momentum strategy explanation.
 
-## Project Structure
-
-```
-├── hft_server.cpp       # Server implementation
-├── hft_client.cpp       # Client with momentum strategy
-├── README.md            # This file
-└── strategy.md          # Strategy explanation
-```
 
 ## Key Implementation Details
 
